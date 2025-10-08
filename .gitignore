@@ -1,2 +1,112 @@
-/*           # ignore everything in the root
-!/Project/   # but do not ignore Project folder
+# ============================
+# OS / Editor Junk
+# ============================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+*.orig
+.idea/
+.vscode/
+*.code-workspace
+
+# ============================
+# Python Bytecode / Cache
+# ============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ============================
+# Virtual Environments
+# ============================
+.venv/
+venv/
+env/
+ENV/
+pyenv/
+.conda/
+conda-env/
+
+# ============================
+# Distribution / Packaging
+# ============================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ============================
+# Unit Test / Coverage
+# ============================
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# ============================
+# Jupyter Notebook
+# ============================
+.ipynb_checkpoints
+*.ipynb~
+
+# ============================
+# mypy / Type Checking
+# ============================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# ============================
+# Logs / Debug / Profiling
+# ============================
+*.log
+*.prof
+*.pid
+
+# ============================
+# Environments / Secrets
+# ============================
+.env
+.env.*
+*.env
+*.secret
+secrets/
+token.json
+
+# ============================
+# Project-specific files (custom)
+# ============================
+merged_file_unique.csv
+old*
+.resources.md
+check_fips.py
+data_cleaning.py
