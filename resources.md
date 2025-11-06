@@ -1,3 +1,39 @@
+# Resources
+All these should be in Python. Links to github repos. Should be plug and play. Combine these in implementation.
+
+#### Note:
+These are NOT tested if they work, it just says they work.
+
+# Matrix Completion
+https://github.com/NicolasHug/Surprise
+
+- very simple to run, runs on MovieLens dataset
+
+
+# Session-based GRU
+https://github.com/hidasib/GRU4Rec_PyTorch_Official
+https://github.com/hidasib/GRU4Rec_Tensorflow_Official
+
+- one is pytorch one is tensorflow
+
+
+# GNN propagation with temporal weighting
+https://github.com/benedekrozemberczki/pytorch_geometric_temporal
+
+
+# Neural Collaborative Filtering
+https://github.com/hexiangnan/neural_collaborative_filtering
+
+- docker support
+- quite outdated (2018)
+- need to add our features ourselves by changing the codebase, more effort
+
+https://github.com/oyounis19/NCF-Recommender-System
+
+- the whole system actually, so need to be careful not to just copy all
+- adjusted NCF, use additional features we need
+- add the features with a few tweaks, less effort I believe
+
 # Recommender System Baseline
 
 ## from Google
