@@ -35,6 +35,7 @@ conda-env/
 # Distribution / Packaging
 # ============================
 build/
+data/
 develop-eggs/
 dist/
 downloads/
@@ -105,8 +106,9 @@ token.json
 # ============================
 # Project-specific files (custom)
 # ============================
-merged_file_unique.csv
-old*
+examples/
+old_*
+old.py
+test_*
+test.py
 .resources.md
-check_fips.py
-data_cleaning.py
