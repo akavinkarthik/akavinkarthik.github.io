@@ -4,6 +4,34 @@
 
 This project proposes a two-stage, time-aware hybrid recommender system designed to address common challenges in movie recommendation, such as the cold start problem and data sparsity. By leveraging the MovieLens-32M and IMDb datasets, the system first generates potential movie candidates through a combination of matrix completion, session-based GRU, and GNN propagation with temporal weighting. In the second stage, these candidates are re-ranked using a Neural Matrix Factorization (NeuMF) model to produce a final list of top-N suggestions. The ultimate goal is to enhance the user experience by providing more accurate and personalized movie recommendations that adapt to a user's evolving tastes.
 
+# Pre-requisites
+- Python 3.12
+
+# How to Run
+The main code pipeline to execute is `main.py`. 
+
+0. (Recommended) Make a virtual environment:
+```bash
+python -m venv venv
+```
+
+1. Install required libraries/dependencies
+```bash
+pip install -r requirements.txt
+```
+
+2. Download train-test split data
+[Download from Google Drive](https://drive.google.com/drive/folders/1M43_FJGeb_XhqQzpxeLr1cmhoit7beT4?usp=sharing)
+
+2a. Location of train-test split data
+The default location is in `data/`, however it can be changed in `main.py`.
+
+3. Run main code pipeline
+```bash
+python main.py
+```
+
+
 ## 🧩 Train / Validation / Test Splits (80 / 10 / 10)
 
 👉 [Download from Google Drive](https://drive.google.com/drive/folders/1M43_FJGeb_XhqQzpxeLr1cmhoit7beT4?usp=sharing)
