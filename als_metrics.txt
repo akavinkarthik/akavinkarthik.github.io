@@ -1,0 +1,25 @@
+==== Experiment ====
+Recorded at: 2025-11-12T01:59:18.136518Z
+Data folder: output_data_spark_compat
+Best params (rank, reg, iters): (32, 0.1, 10)
+Validation RMSE (best): 0.8398084265951382
+Test RMSE: 0.8281479604404272 (predictions used: 292501)
+Precision@10: 5e-05 (avg over 2000 users; sample_arg=2000)
+
+JSON:
+{"timestamp": "2025-11-12T01:59:18.136518Z", "data_folder": "output_data_spark_compat", "best_params": [32, 0.1, 10], "val_rmse": 0.8398084265951382, "test_rmse": 0.8281479604404272, "test_pred_count": 292501, "precision_at_k": 5e-05, "precision_eval_users": 2000, "sample_eval_users_arg": 2000, "topk": 10}
+
+==== Experiment ====
+Recorded at: 2025-11-12T04:07:15.225592Z
+Data folder: output_data_spark_compat
+Best params (rank, reg, iters): (32, 0.1, 10)
+Validation RMSE (best): 0.8398084265951382
+Test RMSE: 0.8281479604404272 (predictions used: 292501)
+Precision@10: 5e-05 (avg over 2000 users)
+Recall@10: 3.472222222222222e-06
+F1@10: 6.493506493506493e-06
+Time-aware NDCG@10: 0.00019103188102086806 (avg over 2000 users; decay_lambda=0.01)
+
+JSON:
+{"timestamp": "2025-11-12T04:07:15.225592Z", "data_folder": "output_data_spark_compat", "best_params": [32, 0.1, 10], "val_rmse": 0.8398084265951382, "test_rmse": 0.8281479604404272, "test_pred_count": 292501, "precision_at_k": 5e-05, "recall_at_k": 3.472222222222222e-06, "f1_at_k": 6.493506493506493e-06, "precision_eval_users": 2000, "ndcg_at_k": 0.00019103188102086806, "ndcg_eval_users": 2000, "sample_eval_users_arg": 2000, "topk": 10, "decay_lambda": 0.01}
+
