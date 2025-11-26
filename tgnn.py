@@ -20,10 +20,13 @@ try:
         from torch_geometric_temporal.nn.recurrent import GConvGRU  # type: ignore
     except Exception:
         GConvGRU = None
-except Exception:
-    raise ImportError(
-        "tgnn.py requires `torch_geometric_temporal`. Install it from https://github.com/benedekrozemberczki/pytorch_geometric_temporal and its dependencies before running."
-    )
+    HAVE_TORCH_GEO_TEMPORAL = True
+except Exception as e:
+    print(f"[TGNN] Warning: torch_geometric_temporal not installed: {e}")
+    print("[TGNN] Install via: pip install torch-geometric-temporal")
+    HAVE_TORCH_GEO_TEMPORAL = False
+    DynamicGraphTemporalSignal = None
+    GConvGRU = None
 
 PAD_IDX = 0
 
@@ -108,8 +111,23 @@ class TGNNArtifacts:
     max_len: int
 
 
-def train_tgnn_model(df_train: pd.DataFrame,user_col="userId", item_col="movieId", time_col="timestamp", rating_col: str = "rating", max_len=50, emb_dim=64, hidden_dim=128,epochs=3, batch_size=256, lr=1e-3, device="cpu") -> TGNNArtifacts:
-
+def train_tgnn_model(df_train: pd.DataFrame, user_col="userId", item_col="movieId", time_col="timestamp", rating_col: str = "rating", max_len=50, emb_dim=64, hidden_dim=128, epochs=3, batch_size=256, lr=1e-3, device="cpu", demo_mode=False) -> TGNNArtifacts:
+    """
+    Train T-GNN model on user-item interaction data.
+    
+    Args:
+        demo_mode (bool): If True, use simplified model and fewer epochs for faster iteration.
+        
+    WARNING: Requires torch_geometric_temporal for full mode. If not installed, demo_mode will use simplified model.
+    Install via: pip install --no-build-isolation torch-geometric-temporal
+    """
+    
+    # In demo mode, use simplified model and reduce epochs
+    if demo_mode:
+        print("[TGNN] Running in DEMO MODE - using simplified model")
+        epochs = 1
+        batch_size = 512  # Larger batches for speed
+    
     item2idx, idx2item = build_item_mappings(df_train[item_col])
     user_seqs = make_user_sequences(df_train, user_col, item_col, time_col)
 
@@ -118,7 +136,7 @@ def train_tgnn_model(df_train: pd.DataFrame,user_col="userId", item_col="movieId
         raise RuntimeError("Not enough sequential data to train T-GNN.")
     dl = DataLoader(ds, batch_size=batch_size, shuffle=True)
 
-    use_graph = time_col in df_train.columns
+    use_graph = time_col in df_train.columns and HAVE_TORCH_GEO_TEMPORAL and not demo_mode
     if use_graph:
         unique_items = sorted(df_train[item_col].unique().tolist())
         item_to_idx = {it: i for i, it in enumerate(unique_items)}

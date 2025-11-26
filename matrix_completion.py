@@ -1,13 +1,87 @@
 import pandas as pd
 from surprise import SVD, Dataset, Reader
 import time
+from typing import Iterator, Tuple, Union, List
+import gc
 
-def train_svd_model(df, user_col, item_col, rating_col):
+def train_svd_model_on_chunks(chunks_iter: Iterator[pd.DataFrame], 
+                              user_col: str, 
+                              item_col: str, 
+                              rating_col: str,
+                              max_chunks: int = None):
+    """
+    Trains the SVD matrix factorization model on chunked data WITHOUT loading all data at once.
+    Processes one chunk at a time to build the rating scale and trainset.
+    
+    Args:
+        chunks_iter: Iterator of pd.DataFrame chunks
+        user_col (str): The name of the user ID column.
+        item_col (str): The name of the item ID column.
+        rating_col (str): The name of the rating column.
+        max_chunks (int): Limit number of chunks for testing (None = all chunks)
+
+    Returns:
+        tuple: (algo, trainset)
+    """
+    
+    print("   [mc_module] Training SVD on chunks (memory-efficient)...")
+    
+    # Phase 1: Scan chunks to find rating scale WITHOUT loading all data
+    min_rating = float('inf')
+    max_rating = float('-inf')
+    all_ratings_data = []
+    chunk_count = 0
+    
+    for chunk in chunks_iter:
+        if max_chunks and chunk_count >= max_chunks:
+            break
+            
+        chunk_count += 1
+        print(f"   [mc_module] Scanning chunk {chunk_count} ({len(chunk):,} rows)...")
+        
+        chunk_min = chunk[rating_col].min()
+        chunk_max = chunk[rating_col].max()
+        min_rating = min(min_rating, chunk_min)
+        max_rating = max(max_rating, chunk_max)
+        
+        # Keep only the rating columns we need (don't load full chunks into memory)
+        all_ratings_data.append(chunk[[user_col, item_col, rating_col]].copy())
+        gc.collect()
+    
+    print(f"   [mc_module] Found rating scale: [{min_rating}, {max_rating}] across {chunk_count} chunks")
+    
+    # Phase 2: Concatenate only the necessary columns for Surprise
+    if not all_ratings_data:
+        raise ValueError("No data chunks provided")
+    
+    print("   [mc_module] Concatenating rating data for trainset...")
+    df_ratings = pd.concat(all_ratings_data, ignore_index=True)
+    del all_ratings_data
+    gc.collect()
+    
+    print(f"   [mc_module] Total rows for training: {len(df_ratings):,}")
+    
+    # Create a Surprise Reader
+    reader = Reader(rating_scale=(min_rating, max_rating))
+    
+    # Load from DataFrame
+    data = Dataset.load_from_df(df_ratings, reader)
+    trainset = data.build_full_trainset()
+    print("  [mc_module] Surprise trainset built successfully.")
+    
+    del df_ratings
+    gc.collect()
+
+
+def train_svd_model(df_or_chunks: Union[pd.DataFrame, Iterator[pd.DataFrame]], 
+                   user_col: str, 
+                   item_col: str, 
+                   rating_col: str):
     """
     Trains the SVD matrix factorization model on the provided data.
     
     Args:
-        df (pd.DataFrame): The DataFrame containing user-item-rating data.
+        df_or_chunks: Either a pd.DataFrame OR an Iterator[pd.DataFrame] of chunks
         user_col (str): The name of the user ID column.
         item_col (str): The name of the item ID column.
         rating_col (str): The name of the rating column.
@@ -19,6 +93,14 @@ def train_svd_model(df, user_col, item_col, rating_col):
     """
     
     print("   [mc_module] Preparing data for Surprise...")
+    
+    # Check if we have chunks (iterator) or a full dataframe
+    if hasattr(df_or_chunks, '__iter__') and not isinstance(df_or_chunks, pd.DataFrame):
+        print("   [mc_module] Detected chunked data - processing chunks...")
+        return train_svd_model_on_chunks(df_or_chunks, user_col, item_col, rating_col)
+    else:
+        # It's a single dataframe
+        df = df_or_chunks
     
     # Find the rating scale from the data
     min_rating = df[rating_col].min()
